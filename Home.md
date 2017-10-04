@@ -1,4 +1,4 @@
-# A initial message from the developer
+# An initial message from the developer
 
 Hi MailMate users,
 
@@ -13,3 +13,7 @@ Kind regards,
 Benny
 MailMate Developer
 February, 2017
+
+# Troubleshooting
+
+* [[Yahoo]]
