@@ -17,7 +17,7 @@ Finally, **please** report the issue to Yahoo.
 * Do you really not have a workaround for this issue?
 
 	Well, there is an experimental workaround which can be enabled like this:
-	
+
 		defaults write com.freron.MailMate MmYahooMismatchWorkaroundEnabled -bool YES
 
 	In some cases it ignores the second UID reported and in other it gives up on fetching the message involved and replaces it with a dummy message. This way the user should still know that something is wrong before trying to delete it. (This part is actually always enabled.)
