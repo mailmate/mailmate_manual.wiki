@@ -1,5 +1,7 @@
 ## UID Mismatch
 
+**UPDATE:** According to Yahoo this issue has been fixed, but I'm going to keep this page around for a while until I'm sure this is correct. For now, thanks Yahoo!
+
 You are probably reading this because you got an error message like this from MailMate:
 
 	Detected mismatch in UIDs received from server (previous value: X, new value: Y).
