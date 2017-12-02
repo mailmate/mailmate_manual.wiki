@@ -10,8 +10,8 @@ The only requirement for editing the wiki is a GitHub account. It'll stay that w
 
 Kind regards,
 
-Benny
-MailMate Developer
+Benny<br>
+MailMate Developer<br>
 February, 2017
 
 # Developer Documentation
