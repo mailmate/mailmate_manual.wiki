@@ -1,6 +1,6 @@
 **This is incomplete and work in progress**
 
-## Background
+# Background
 
 MailMate has a plugin system known as bundles. A bundle is a collection of files which can be used to extend the functionality of MailMate, in particular, to provide new commands in the “Command” menu. Most of the existing bundles can be found in the Bundles preferences pane.
 
@@ -8,7 +8,7 @@ Originally, MailMate was supposed to include a graphical user interface (GUI) fo
 
 If you prefer to learn by example then skip ahead to the “Example” section. Also note that all of the bundles available in the Bundles preferences pane are also available on [GitHub](https://github.com/mailmate). In any case, you should make sure that you read about the `script`, `input`, `output`, and `environment` keywords.
 
-## Bundle Locations
+# Bundle Locations
 
 Currently, MailMate looks for bundles in the following 3 locations:
 
@@ -18,7 +18,7 @@ Currently, MailMate looks for bundles in the following 3 locations:
 
 **Only** the first one is relevant for users wanting to create their own bundles. The second one is used by MailMate to store the bundles enabled in the Bundles preferences pane and the last one contains some bundles distributed with MailMate.
 
-## Anatomy of a Bundle
+# Anatomy of a Bundle
 
 A bundle is a folder containing an `info.plist` file and one or more folders:
 
@@ -38,23 +38,23 @@ The `Support` folder can be used to contain anything needed for the commands or 
 
 **ToDo**: Support JSON format for property lists.
 
-## The `info.plist` file
+# The `info.plist` file
 
 This file identifies the bundle with a few key/value pairs.
 
-###  `name`
+##  `name`
 
 A descriptive name for the bundle, e.g., the name of the application if the bundle provides integration with another application. Currently displayed in the “Command” menu and in the Bundles preferences pane.
 
-### `description`
+## `description`
 
 A short description of the bundle. Currently displayed in the Bundles preferences pane.
 
-### `contactEmailRot13`
+## `contactEmailRot13`
 
 An email address for the creator of the bundle after applying the ROT13 algorithm. The following is an example of how to do that in a Terminal window: `printf "user@example.com" | tr '[A-Za-z]' '[N-ZA-Mn-za-m]'`. This is currently not used anywhere.
 
-### `uuid`
+## `uuid`
 
 A UUID which uniquely identifies the bundle.
 
@@ -62,33 +62,33 @@ Note that **all** property list files in a bundle has its own UUID. It is very i
 
 	uuidgen | tr -d "\n" | pbcopy
 
-## General Keywords
+# General Keywords
 
 Commands, filters and themes have a few keywords in common.
 
-### `name`
+## `name`
 
 The `name` is used in the user interface whenever it is needed. Examples include the Command menu for commands and the theme popup menus in the Preferences.
 
-### `uuid`
+## `uuid`
 
 It's the UUID which uniquely identifies any command, filter or theme. This should always be unique and it should never be changed.
 
-### `disabled`
+## `disabled`
 
 Some times it is useful to be able to disable something temporarily. This can be done with the `disabled` keyword like this:
 
 	disabled = 1;
 
-## Commands and Filters
+# Commands and Filters
 
 Commands and filters are very different things, but they do share some keywords. We describe these first and then go into the keywords only relevant for commands or filters.
 
-### `script`
+## `script`
 
 This is the most important key and it should be used in all commands/filters. It provides the script to be executed. This script can be written in any scripting language you like as long as it uses a so-called “[shebang](https://en.wikipedia.org/wiki/Hashbang)” to specify the interpreter. The type of input (on stdin) is defined using the `input` keyword and the type of output (on stdout) is defined using the `output` keyword. In addition to this, it's possible to define some environment variables using the `environment` keyword.
 
-### `input`
+## `input`
 
 Parsing emails is really **hard**. You need to handle MIME parts, encrypted parts, various encodings like quoted-printable, base64, `format=flowed`, header encoded words, and various non- or semi-standard formats like `tnef`. But much worse, you have to work around *numerous* bugs and legacy types of behavior. Ideally, you need to be able to parse any email created by any version of any email client since the early 1970s.
 
@@ -139,7 +139,7 @@ Yes, the current input types are:
 	This requires an additional `formatString` key/value pair for the command which is described further below.
 
 
-### `environment`
+## `environment`
 
 A bundle command or filter can also be configured to receive more information via the use of [environment variables](https://en.wikipedia.org/wiki/Environment_variable). Reading environment variables is supported by most scripting languages. Here's a very simple example:
 
@@ -161,11 +161,11 @@ A few environment variables are always available:
 |MM_SHARED_SUPPORT | The path to the “SharedSupport” folder within the MailMate application bundle. |
 |MM_SELECTED_RANGE | If using the `canonical` input and text is selected in the message view then this is the start/end offset of the selection. |
 
-## Commands
+# Commands
 
 Commands are shown in the “Command” menu. The files use the extension `.mmCommand` and they are all placed in the `Commands` folder within a bundle. There is a number of keys which only applies to commands.
 
-### `executionMode`
+## `executionMode`
 
 The `executionMode` is relevant when multiple messages are selected in MailMate. It supports 3 different values:
 
@@ -177,7 +177,7 @@ This value determines whether the script should be executed once for each messag
 
 The `multipleMessages` mode is especially important when used in combination with the `formatted` input type. More about this in the section about the `formatString` key.
 
-### `formatString`
+## `formatString`
 
 The `formatString` key should be used in combination with the `formatted` input type. This tells MailMate to use the format string to generate a string on stdout for each message. The `formatString` value format is identical to the `enviroment` value format.
 
@@ -193,11 +193,11 @@ It's also fine to use the `formatString` to provide multiple values:
 
 	formatString = "${from.name:No name available}\n${subject.body:No subject available}\n";
 
-### `separatorString` and `suffixString`
+## `separatorString` and `suffixString`
 
 **ToDo**: Document or refactor how these work.
 
-### `output`
+## `output`
 
 The `output` key is used tell MailMate what it should do with the output of a command. Currently only 2 options exist. The default output option is `discard` and this leaves us with the only interesting output for now: `actions`.
 
@@ -303,7 +303,7 @@ Two more things to keep in mind:
 
 * In `singleMessage` mode MailMate tries to handle any resulting actions efficiently by merging them if they are identical for subsets of messages. This is important for large message selections.
 
-### `keyEquivalent`
+## `keyEquivalent`
 
 Frequently used commands need shortcuts. This is configured using the `keyEquivalent` keyword:
 
@@ -313,13 +313,13 @@ A description of the possible values can be found [here](https://manual.mailmate
 
 If multiple commands share the same shortcut then MailMate shows a list with shortcut-numbers to quickly select the desired item.
 
-### `conditions`
+## `conditions`
 
 You can limit a commmand to only apply to certain types of messages. It's the same syntax as mailboxes use for their conditions. The following limits a command to apply to emails with the “List-Unsubscribe” header:
 
 	conditions = "list-unsubscribe exists";
 
-### `filesPattern`
+## `filesPattern`
 
 Some times a command needs easy access to one or more MIME parts of a message. This is most easily done using the `filesPattern` key. This is a regular expression telling MailMate which MIME parts to pick out and save as separate (decoded) files. For each MIME part a string is generated of a space-separated list of the hierarchy of the MIME content types. Here are some examples:
 
@@ -352,7 +352,7 @@ MailMate saves the matched MIME parts in a temporary location and the script rec
 	  }
 	]
 
-### `saveForEditing`
+## `saveForEditing`
 
 This one exists explicitly for the purpose of allowing external editors access to the currently edited message in the Composer:
 
@@ -360,7 +360,7 @@ This one exists explicitly for the purpose of allowing external editors access t
 
 See one of the many text editor bundles for examples on how to use it.
 
-## Filters
+# Filters
 
 **ToDo**: Make it easier to customize which filters are used by MailMate. This is currently hardcoded in the `eventFilters.plist` file.
 
@@ -368,41 +368,41 @@ The idea of filters is to make it customizable what should be done with the cont
 
 Internally, this feature is used in many parts of MailMate.
 
-### `input`
+## `input`
 
 Currently two formats are supported: `canonical` and `html`. These are already described further above.
 
-### `output`
+## `output`
 
 The output formats are the same as the input formats. Note that in some cases the input and output types are not expected to be the same for a filter.
 
-## Themes
+# Themes
 
 A theme is a section of CSS used when generating HTML for an outgoing email or when displaying a message. Themes appear for configuration in some popup menus in the Viewer and Composer preferences panes.
 
 They only have a few possible keywords:
 
-### `name`
+## `name`
 
 The name of the theme is used whenever the it is available for selection in the user interface.
 
-### `author`
+## `author`
 
 The name of the author of the given stylesheet. It is not currently used for anything.
 
-### `comment`
+## `comment`
 
 A short description of the theme. It is not currently used for anything.
 
-### `css`
+## `css`
 
 The stylesheet used when generating HTML using the theme. Note that it can be very tricky to create CSS which works well in a majority of email clients. In fact, it's almost impossible without also using a test service like [Emails on Acid](https://www.emailonacid.com) or [Litmus](https://litmus.com). They are unfortunately subscription-based services which are not very well suited for infrequent use.
 
-## Debugging Bundles
+# Debugging Bundles
 
 Consider the following suggestions when developing and debugging bundles.
 
-### Test without MailMate
+## Test without MailMate
 
 If possible, test your scripts without using MailMate. You can do this by keeping most of the code in the support folder in the bundle:
 
@@ -412,7 +412,7 @@ Emulate the input using `stdin` and environment variables, for example, like thi
 
 		cat test_input.txt | MM_FROM_EMAIL=user@example.com Support/bin/helper
 
-### Use a Terminal Window
+## Use a Terminal Window
 
 Launch MailMate from a Terminal window in order to more easily spot when a script fails. It can be done as follows if MailMate is installed in `/Applications/`
 
@@ -424,11 +424,11 @@ You can get additional output if you enable the following debug variable:
 
 Print to `stderr` or to a file if adding debug output to your scripts.
 
-### Checklist
+## Checklist
 
 * Make sure all UUIDs are unique including the one in `info.plist`. Always generate them using `uuidgen`.
 
-## Customizing a Default Bundle
+# Customizing a Default Bundle
 
 All of the bundles shown in the Bundles preference pane are available on [GitHub](https://github.com/mailmate).
 
@@ -445,7 +445,7 @@ If you want to contribute your changes then you should look into [forking](https
 
 It's also fine to just use “Help ▸ Send Feedback” to tell me about improvements you would like to share.
 
-## Creating a New Bundle
+# Creating a New Bundle
 
 **Note:** You need MailMate r5439 or newer for this to work.
 
@@ -459,7 +459,7 @@ The bundle itself can be found and edited here:
 
 	~/Library/Application\ Support/MailMate/Bundles
 
-## Examples
+# Examples
 
 **ToDo**: Provide and discuss examples.
 
