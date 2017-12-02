@@ -1,6 +1,6 @@
-# Pages
+## Developer Documentation
 
-[Home](https://github.com/mailmate/mailmate_manual/wiki)
+[[Bundles]]
 
 ## Troubleshooting
 
