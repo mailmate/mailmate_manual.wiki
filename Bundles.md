@@ -1,5 +1,48 @@
 **This is incomplete and work in progress**
 
+# Table of Contents
+
+   * [Background](#background)
+   * [Bundle Locations](#bundle-locations)
+   * [Anatomy of a Bundle](#anatomy-of-a-bundle)
+   * [The info.plist file](#the-infoplist-file)
+      * [name](#name)
+      * [description](#description)
+      * [contactEmailRot13](#contactemailrot13)
+      * [uuid](#uuid)
+   * [General Keywords](#general-keywords)
+      * [name](#name-1)
+      * [uuid](#uuid-1)
+      * [disabled](#disabled)
+   * [Commands and Filters](#commands-and-filters)
+      * [script](#script)
+      * [input](#input)
+      * [environment](#environment)
+   * [Commands](#commands)
+      * [executionMode](#executionmode)
+      * [formatString](#formatstring)
+      * [separatorString and <code>suffixString</code>](#separatorstring-and-suffixstring)
+      * [output](#output)
+      * [keyEquivalent](#keyequivalent)
+      * [conditions](#conditions)
+      * [filesPattern](#filespattern)
+      * [saveForEditing](#saveforediting)
+   * [Filters](#filters)
+      * [input](#input-1)
+      * [output](#output-1)
+   * [Themes](#themes)
+      * [name](#name-2)
+      * [author](#author)
+      * [comment](#comment)
+      * [css](#css)
+   * [Debugging Bundles](#debugging-bundles)
+      * [Test without MailMate](#test-without-mailmate)
+      * [Use a Terminal Window](#use-a-terminal-window)
+      * [Checklist](#checklist)
+   * [Customizing a Default Bundle](#customizing-a-default-bundle)
+   * [Creating a New Bundle](#creating-a-new-bundle)
+   * [Examples](#examples)
+
 # Background
 
 MailMate has a plugin system known as bundles. A bundle is a collection of files which can be used to extend the functionality of MailMate, in particular, to provide new commands in the “Command” menu. Most of the existing bundles can be found in the Bundles preferences pane.
