@@ -1,7 +1,5 @@
 **This is incomplete and work in progress**
 
-# Bundles
-
 ## Background
 
 MailMate has a plugin system known as bundles. A bundle is a collection of files which can be used to extend the functionality of MailMate, in particular, to provide new commands in the “Command” menu. Most of the existing bundles can be found in the Bundles preferences pane.
