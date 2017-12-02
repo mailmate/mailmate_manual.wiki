@@ -283,14 +283,6 @@ Each action must have a type. Additional keys may be allowed/required depending 
 
 	* `commandUUID`: The UUID of a bundle command. Note that this command can return actions itself.
 
-
-				else if([type isEqualToString:@"openMessage"])
-				{
-					for(MmMessage* message in messages)
-						[(ApplicationDelegate*)[NSApp delegate] openMessage:message];
-				}
-				else if([type isEqualToString:@"search"])
-
 All actions allow an `ids` key which is an array of internal message ids (integers). If needed, these can be provided to a command using the virtual header named `#body-part-id`.
 
 All actions allow a `resultActions` key. This takes another set of actions to be applied to the result of the first action. For example, it can be used to open or send a generated draft.
@@ -410,7 +402,7 @@ If possible, test your scripts without using MailMate. You can do this by keepin
 
 Emulate the input using `stdin` and environment variables, for example, like this:
 
-		cat test_input.txt | MM_FROM_EMAIL=user@example.com Support/bin/helper
+	cat test_input.txt | MM_FROM_EMAIL=user@example.com Support/bin/helper
 
 ## Use a Terminal Window
 
