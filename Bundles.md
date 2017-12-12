@@ -25,7 +25,7 @@
       * [`output`](#output)
       * [`keyEquivalent`](#keyequivalent)
       * [`conditions`](#conditions)
-      * [`filesPattern`](#filespattern)
+      * [`inputFilesPattern`](#inputfilespattern)
       * [`saveForEditing`](#saveforediting)
    * [Filters](#filters)
       * [`input`](#input-1)
@@ -354,9 +354,9 @@ You can limit a commmand to only apply to certain types of messages. It's the sa
 
 	conditions = "list-unsubscribe exists";
 
-## `filesPattern`
+## `inputFilesPattern`
 
-Some times a command needs easy access to one or more MIME parts of a message. This is most easily done using the `filesPattern` key. This is a regular expression telling MailMate which MIME parts to pick out and save as separate (decoded) files. For each MIME part a string is generated of a space-separated list of the hierarchy of the MIME content types. Here are some examples:
+Some times a command needs easy access to one or more MIME parts of a message. This is most easily done using the `inputFilesPattern` key. This is a regular expression telling MailMate which MIME parts to pick out and save as separate (decoded) files. For each MIME part a string is generated of a space-separated list of the hierarchy of the MIME content types. Here are some examples:
 
 	multipart/mixed multipart/alternative text/html
 	multipart/mixed image/png
