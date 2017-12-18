@@ -133,7 +133,7 @@ This is the most important key and it should be used in all commands/filters. It
 
 ## `input`
 
-Parsing emails is really **hard**. You need to handle MIME parts, encrypted parts, various encodings like quoted-printable, base64, `format=flowed`, header encoded words, and various non- or semi-standard formats like `tnef`. But much worse, you have to work around *numerous* bugs and legacy types of behavior. Ideally, you need to be able to parse any email created by any version of any email client since the early 1970s.
+Parsing emails is really **hard**. You need to handle MIME parts, encrypted parts, various encodings like quoted-printable, base64, `format=flowed`, header encoded words, and various non- or semi-standard formats like `tnef` (`winmail.dat`). But much worse, you also have to work around *numerous* bugs and legacy types of behavior. Ideally, you need to be able to parse any email created by any version of any email client since the early 1970s.
 
 If MailMate only allowed you to get the raw data of an email then it would be very hard to do anything useful and it would be close to impossible to make it robust. Fortunately, MailMate allows you to get the data you need *after* it has been decoded and *after* MailMate has worked around all the bugs and legacy stuff of the past.
 
