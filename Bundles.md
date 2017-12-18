@@ -147,11 +147,11 @@ Yes, the current input types are:
 
 	No input
 
-* `raw`
+* `raw` ([example](https://github.com/mailmate/eaglefiler.mmbundle/blob/master/Commands/Add.mmCommand))
 
 	The message in its original raw format. This is, for example, suitable for moving messages into other email-capable applications. The character encoding can be anything and there might even be a combination of different encodings in different MIME parts.
 
-* `decoded` (commands only)
+* `decoded`
 
 	The MIME part is decoded if it is, for example, encoded using quoted-printable or base64. This is primarily useful if sending specific MIME parts to a command. For example, an image could be given to the command in its raw (original) binary format. This is not currently used by any of the included commands.
 	
@@ -165,24 +165,23 @@ Yes, the current input types are:
 		filesContentTypePattern = ...
 	-->
 
-* `canonical`
+* `canonical` ([example](https://github.com/mailmate/omnifocus.mmbundle/blob/master/Commands/Add%20With%20Summary.mmCommand))
 
 	This is equivalent to the text displayed in MailMate when using the “Prefer Plain Text” option. It is, most often, based on the `text/plain` MIME part. The text is decoded (quoted-printable/base64), deflowed (`format=flowed`), and converted to UTF-8.
 
-* `html`
+* `html` ([example](https://github.com/mailmate/premailer.mmbundle/blob/master/Filters/Inline%20CSS.mmFilter))
 
 	This is equivalent to what happens before MailMate displays a message in its message view which means that even a plain text message is converted to HTML. This is probably mainly useful for display purposes.
 
-* `selection` (commands only)
+* `selection`
 
 	The currently selected text in the message view.
 
-* `formatted` (commands only)
+* `formatted` ([example](https://github.com/mailmate/Visualize.mmBundle/blob/master/Commands/bySender.mmCommand))
 
 	This requires an additional `formatString` key/value pair for the command which is described further below.
 
-
-## `environment`
+## `environment` ([example](https://github.com/mailmate/MailMan.mmBundle/blob/master/Commands/Approve.mmCommand))
 
 A bundle command or filter can also be configured to receive more information via the use of [environment variables](https://en.wikipedia.org/wiki/Environment_variable). Reading environment variables is supported by most scripting languages. Here's a very simple example:
 
@@ -208,7 +207,7 @@ A few environment variables are always available:
 
 Commands are shown in the “Command” menu. The files use the extension `.mmCommand` and they are all placed in the `Commands` folder within a bundle. There is a number of keys which only applies to commands.
 
-## `executionMode`
+## `executionMode` ([example](https://github.com/mailmate/Visualize.mmBundle/blob/master/Commands/bySender.mmCommand))
 
 The `executionMode` is relevant when multiple messages are selected in MailMate. It supports 3 different values:
 
@@ -220,7 +219,7 @@ This value determines whether the script should be executed once for each messag
 
 The `multipleMessages` mode is especially important when used in combination with the `formatted` input type. More about this in the section about the `formatString` key.
 
-## `formatString`
+## `formatString` ([example](https://github.com/mailmate/Visualize.mmBundle/blob/master/Commands/bySender.mmCommand))
 
 The `formatString` key should be used in combination with the `formatted` input type. This tells MailMate to use the format string to generate a string on stdout for each message. The `formatString` value format is identical to the `enviroment` value format.
 
@@ -242,7 +241,7 @@ It's also fine to use the `formatString` to provide multiple values:
 
 ## `output`
 
-The `output` key is used tell MailMate what it should do with the output of a command. Currently only 2 options exist. The default output option is `discard` and this leaves us with the only interesting output for now: `actions`.
+The `output` key is used to tell MailMate what it should do with the output of a command. Currently only 2 options exist. The default output option is `discard` and this leaves us with the only interesting output for now: `actions`.
 
 The `actions` output type expects a property list to be returned from the command. Here is a simple example:
 
@@ -256,6 +255,8 @@ The `actions` output type expects a property list to be returned from the comman
         );
 }
 ~~~
+
+*ToDo:* Add JSON example and how to use, e.g., ruby or python to handle the string generation.
 
 Each action must have a type. Additional keys may be allowed/required depending on the type. The currently available types are:
 
@@ -348,13 +349,15 @@ A description of the possible values can be found [here](https://manual.mailmate
 
 If multiple commands share the same shortcut then MailMate shows a list with shortcut-numbers to quickly select the desired item.
 
-## `conditions`
+## `conditions` ((example)[https://github.com/mailmate/github.mmbundle/blob/master/Commands/Open.mmCommand])
 
 You can limit a commmand to only apply to certain types of messages. It's the same syntax as mailboxes use for their conditions. The following limits a command to apply to emails with the “List-Unsubscribe” header:
 
 	conditions = "list-unsubscribe exists";
 
 ## `inputFilesPattern`
+
+**ToDo:** Add example link.
 
 Some times a command needs easy access to one or more MIME parts of a message. This is most easily done using the `inputFilesPattern` key. This is a regular expression telling MailMate which MIME parts to pick out and save as separate (decoded) files. For each MIME part a string is generated of a space-separated list of the hierarchy of the MIME content types. Here are some examples:
 
@@ -387,7 +390,7 @@ MailMate saves the matched MIME parts in a temporary location and the script rec
 	  }
 	]
 
-## `saveForEditing`
+## `saveForEditing` ((example)[https://github.com/mailmate/textmate.mmbundle/blob/master/Commands/Edit.mmCommand])
 
 This one exists explicitly for the purpose of allowing external editors access to the currently edited message in the Composer:
 
@@ -482,8 +485,6 @@ It's also fine to just use “Help ▸ Send Feedback” to tell me about improve
 
 # Creating a New Bundle
 
-**Note:** You need MailMate r5439 or newer for this to work.
-
 MailMate includes a helper script to get you started. You can execute it like this:
 
 	/Applications/MailMate.app/Contents/SharedSupport/bin/create_bundle TestBundle "Your Name" your_address@example.com
@@ -494,13 +495,13 @@ The bundle itself can be found and edited here:
 
 	~/Library/Application\ Support/MailMate/Bundles
 
+<!--
 # Examples
 
 **ToDo**: Provide and discuss examples.
 
 **ToDo**: Document specifiers.
 
-<!--
 # Specifiers (for the manual?)
 
 Something as simple as getting the name part (in UTF-8) of a `From` header is surprisingly complex.
