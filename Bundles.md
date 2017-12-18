@@ -349,7 +349,7 @@ A description of the possible values can be found [here](https://manual.mailmate
 
 If multiple commands share the same shortcut then MailMate shows a list with shortcut-numbers to quickly select the desired item.
 
-## `conditions` ((example)[https://github.com/mailmate/github.mmbundle/blob/master/Commands/Open.mmCommand])
+## `conditions` ([example](https://github.com/mailmate/github.mmbundle/blob/master/Commands/Open.mmCommand))
 
 You can limit a commmand to only apply to certain types of messages. It's the same syntax as mailboxes use for their conditions. The following limits a command to apply to emails with the “List-Unsubscribe” header:
 
@@ -390,7 +390,7 @@ MailMate saves the matched MIME parts in a temporary location and the script rec
 	  }
 	]
 
-## `saveForEditing` ((example)[https://github.com/mailmate/textmate.mmbundle/blob/master/Commands/Edit.mmCommand])
+## `saveForEditing` ([example](https://github.com/mailmate/textmate.mmbundle/blob/master/Commands/Edit.mmCommand))
 
 This one exists explicitly for the purpose of allowing external editors access to the currently edited message in the Composer:
 
