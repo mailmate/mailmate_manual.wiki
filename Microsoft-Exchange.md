@@ -1,6 +1,4 @@
-# Microsoft Exchange (including Office365)
-
-## IMAP
+# IMAP
 
 MailMate supports IMAP and IMAP only for incoming email and this is a severe problem for some users of MailMate. There are 2 variants of this problem:
 
@@ -9,7 +7,7 @@ MailMate supports IMAP and IMAP only for incoming email and this is a severe pro
 
 In any case, the above requires the user to find a different solution. The following are the currently known options.
 
-### 1. Switch email client
+## 1. Switch email client
 
 Switch to an email client which supports the native Exchange protocol. To my knowledge, the only options on macOS are currently Outlook, Apple Mail, and AirMail.
 
@@ -17,7 +15,7 @@ Pros: It's simple.
 
 Cons: You don't get to use MailMate any longer.
 
-### 2. Redirect all emails
+## 2. Redirect all emails
 
 Redirect all emails to a separate email account which does support IMAP. Preferably an account which does not receive any other emails. Then setup this account in MailMate with the email address used on the Exchange server and configure the Exchange SMTP server for sending. The latter is important for “hiding” that the redirection happens. Look for redirection instructions on [this page](https://support.office.com/en-us/article/use-rules-to-automatically-forward-messages-45aa9664-4911-4f96-9663-ece42816d746). Do *not* use forwarding.
 
@@ -34,7 +32,7 @@ Cons:
 * Tags in MailMate cannot be synchronized with the server (they have to be local only).
 * Changes cannot be synchronized back to the Exchange server.
 
-### 3. Install a gateway
+## 3. Install a gateway
 
 Install a [DavMail gateway](http://davmail.sourceforge.net). This provides an IMAP interface on your machine which MailMate can use. The gateway then takes care of talking to the Exchange server. According to the release notes, the gateway also supports OAuth2 authentication.
 
