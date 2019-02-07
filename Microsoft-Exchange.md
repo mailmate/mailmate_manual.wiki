@@ -1,4 +1,4 @@
-# Exchange / Office365
+# Microsoft Exchange (including Office365)
 
 ## IMAP
 
