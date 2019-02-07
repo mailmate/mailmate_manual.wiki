@@ -20,5 +20,5 @@ February, 2017
 
 # Troubleshooting
 
-* [[Exchange]]
+* [[Microsoft Exchange]]
 * [[Yahoo]]
