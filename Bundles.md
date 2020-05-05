@@ -325,7 +325,7 @@ Each action must have a type. Additional keys may be allowed/required depending 
 
 * `runCommand`
 
-	* `commandUUID`: The UUID of a bundle command. Note that this command can return actions itself.
+	* `scriptUUID`: The UUID of a bundle command. Note that this command can return actions itself.
 
 All actions allow an `ids` key which is an array of internal message ids (integers). If needed, these can be provided to a command using the virtual header named `#body-part-id`.
 
