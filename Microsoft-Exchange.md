@@ -3,7 +3,9 @@
 MailMate supports IMAP and IMAP only for incoming email and this is a severe problem for some users of MailMate. There are 2 variants of this problem:
 
 * Users forced to use an Exchange server which does not have IMAP support enabled.
-* Users forced to use an Exchange server with IMAP enabled (including Office365 accounts), but two-factor authentication is mandatory *and* the OAuth2 authentication method is not available to third party applications like MailMate. (Note that `outlook.com` is a notable exception for which MailMate does work with IMAP and OAuth2.)
+* Users forced to use an Exchange server with IMAP enabled (including Office365 accounts), but two-factor authentication is mandatory *and* <strike>the OAuth2 authentication method is not available to third party applications like MailMate</strike>. (Note that `outlook.com` is a notable exception for which MailMate does work with IMAP and OAuth2.)
+
+**Update February 2021:** During 2020, Microsoft added OAuth2 support for IMAP/SMTP clients for Office365 accounts. Currently, only test releases of MailMate will allow users to use this to connect Office365 accounts. Note that you might still need to be allowed to use MailMate by your IT department/organization.
 
 In any case, the above requires the user to find a different solution. The following are the currently known options.
 
