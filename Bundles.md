@@ -256,7 +256,41 @@ The `actions` output type expects a property list to be returned from the comman
 }
 ~~~
 
-*ToDo:* Add JSON example and how to use, e.g., ruby or python to handle the string generation.
+Examples for the `actions` output returned from a command in
+
+Ruby:
+```ruby
+require 'json'
+
+actions = {
+  actions:
+    [
+      {
+        type: 'moveMessage',
+        mailbox: 'archive'
+      }
+    ]
+}
+
+print JSON.dump(actions)
+```
+
+and Python:
+```python
+import json
+
+actions = {
+    "actions":
+        [
+            {
+                "type": "moveMessage",
+                "mailbox": "archive"
+            }
+        ]
+}
+
+print(json.dumps(actions))
+```
 
 Each action must have a type. Additional keys may be allowed/required depending on the type. The currently available types are:
 
