@@ -357,7 +357,7 @@ Each action must have a type. Additional keys may be allowed/required depending 
 
 	Open the message in its own window. This is most often used as part of `resultActions`, e.g., to open a draft in a Composer window.
 
-* `runCommand`
+* `runScript`
 
 	* `scriptUUID`: The UUID of a bundle command. Note that this command can return actions itself.
 
